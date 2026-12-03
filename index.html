@@ -534,9 +534,19 @@
       return `${escapeHtml(date)} <span class="concert-time">${escapeHtml(time)}</span>`;
     }
 
+    function renderConcertTitle(concert) {
+      const title = String(concert.title || '');
+      const emphasis = String(concert.titleEmphasis || '');
+      if (emphasis && title.startsWith(emphasis)) {
+        const rest = title.slice(emphasis.length).trim();
+        return `<span class="concert-title-lead">${escapeHtml(emphasis)}</span>${rest ? `<span class="concert-title-rest">${escapeHtml(rest)}</span>` : ''}`;
+      }
+      return escapeHtml(title);
+    }
+
     function renderUpcomingConcert(concert) {
       const article = document.createElement('article');
-      article.className = 'concert-card';
+      article.className = 'concert-card' + (concert.titleEmphasis ? ' concert-card-feature' : '');
 
       const url = concert.buttonUrl || '';
       const external = /^https?:/i.test(url);
@@ -554,7 +564,7 @@
         </div>
         <div class="concert-copy">
           ${whenHtml ? `<p class="concert-when">${whenHtml}</p>` : ''}
-          <h3>${escapeHtml(concert.title || '')}</h3>
+          <h3>${renderConcertTitle(concert)}</h3>
           ${concert.subtitle ? `<p class="concert-subtitle">${escapeHtml(concert.subtitle)}</p>` : ''}
           ${concert.detail ? `<p class="concert-detail">${escapeHtml(concert.detail)}</p>` : ''}
           ${concert.venue ? `<p class="concert-venue">${escapeHtml(concert.venue)}</p>` : ''}
@@ -623,6 +633,8 @@
       if (event.eventId === 'concerto-de-natal-2026') {
         day = '';
       }
+
+      const openInNewTab = Boolean(event.bookingLink && /^https?:/i.test(event.bookingLink) && !event.eventPage && !event.eventId);
       
       // Determine link - prefer eventPage, then eventId for event.html, then bookingLink
       let eventLink = '';
@@ -644,7 +656,7 @@
           <div class="event-date-year">${year}</div>
         </div>
         <div class="event-content">
-          <h3>${eventLink ? `<a href="${eventLink}"${event.bookingLink && !event.eventPage && !event.eventId ? ' target="_blank"' : ''}>${event.event}</a>` : event.event}</h3>
+          <h3>${eventLink ? `<a href="${eventLink}"${openInNewTab ? ' target="_blank"' : ''}>${event.event}</a>` : event.event}</h3>
           <div class="event-meta">
             ${event.venue ? `<span>📍 ${event.venue}</span>` : ''}
             ${event.time ? `<span>🕐 ${event.time.split('\n')[0]}</span>` : ''}
@@ -652,7 +664,7 @@
           ${event.information ? `<p class="event-description">${event.information.split('\n')[0].substring(0, 150)}${event.information.length > 150 ? '...' : ''}</p>` : ''}
         </div>
         <div class="event-cta">
-          ${eventLink ? `<a href="${eventLink}" class="btn btn-${isPast ? 'outline' : 'primary'}"${event.bookingLink && !event.eventPage && !event.eventId ? ' target="_blank"' : ''}>${escapeHtml(isPast ? 'View' : (event.ctaLabel || ((event.tickets && event.tickets.link) ? 'Get Tickets' : 'Learn More')))}</a>` : ''}
+          ${eventLink ? `<a href="${eventLink}" class="btn btn-${isPast ? 'outline' : 'primary'}"${openInNewTab ? ' target="_blank"' : ''}>${escapeHtml(isPast ? 'View' : (event.ctaLabel || ((event.tickets && event.tickets.link) ? 'Get Tickets' : 'Learn More')))}</a>` : ''}
         </div>
       `;
       

@@ -243,7 +243,7 @@
       "lead": "Outdoor Mozart at Crowhurst Place — Oscar Castellino as Guglielmo."
     }
   ],
-  "registerInterestUrl": "https://aalaap.app/e/goa-portuguesa-christmas-extravaganza-mlui",
+  "registerInterestUrl": "mailto:voice@oscarcastellino.com?subject=Register%20interest%3A%20South%20Goa%20Surprise%2C%2026%20Dec&body=Hi%20Oscar%2C%20please%20send%20me%20details%20of%20the%20South%20Goa%20surprise%20concert.%20My%20name%3A%20",
   "upcomingConcerts": [
     {
       "month": "DEC",
@@ -251,6 +251,7 @@
       "year": "2026",
       "when": "Friday 18 December 2026, 7.00pm",
       "title": "Concerto de Natal 2026",
+      "titleEmphasis": "Concerto de Natal",
       "detail": "Oscar Castellino and The Timemakers.",
       "venue": "Museum of Goa, Pilerne, North Goa",
       "tickets": "Tickets ₹1,299 early bird / ₹1,599",
@@ -262,7 +263,8 @@
       "day": "26",
       "year": "2026",
       "when": "Saturday 26 December 2026",
-      "title": "South Goa, a very special surprise, yet to be announced",
+      "title": "South Goa Surprise",
+      "detail": "A very special surprise, yet to be announced.",
       "buttonLabel": "Register interest",
       "buttonUrlField": "registerInterestUrl"
     },
@@ -271,9 +273,9 @@
       "day": "6",
       "year": "2026",
       "when": "Sunday 6 December 2026, 7.30pm (doors 7.00pm)",
-      "title": "Baluji Shrivastav OBE tribute",
-      "subtitle": "Nigerian soprano sings in Konkani",
-      "detail": "by The Inner Vision Trio, a tribute to Baluji Shrivastav OBE, with soprano Victoria Oruwari singing in Konkani.",
+      "title": "Nigerian soprano sings in Konkani",
+      "subtitle": "Baluji Shrivastav OBE tribute",
+      "detail": "by The Inner Vision Trio, with soprano Victoria Oruwari singing in Konkani.",
       "venue": "Lauderdale House, Highgate, London",
       "tickets": "Tickets £15 / £5 concession",
       "buttonLabel": "Book tickets",
@@ -282,7 +284,7 @@
   ],
   "upcomingEvents": [
     {
-      "event": "Baluji Shrivastav OBE tribute",
+      "event": "Nigerian soprano sings in Konkani",
       "date": "Sunday, 6 December 2026",
       "time": "7.30pm (doors 7.00pm)",
       "venue": "Lauderdale House, Highgate, London",
@@ -295,7 +297,7 @@
       "ctaLabel": "Book tickets"
     },
     {
-      "event": "Concerto de Natal 2026, Oscar Castellino and The Timemakers",
+      "event": "Concerto de Natal 2026",
       "date": "Friday, 18 December 2026",
       "time": "7.00pm",
       "venue": "Museum of Goa, Pilerne, North Goa",
@@ -308,7 +310,7 @@
       "ctaLabel": "Book tickets"
     },
     {
-      "event": "South Goa, a very special surprise, yet to be announced",
+      "event": "South Goa Surprise",
       "date": "Saturday, 26 December 2026",
       "venue": "South Goa",
       "information": "A very special surprise, yet to be announced.",
