@@ -252,6 +252,8 @@
       "when": "Friday 18 December 2026, 7.00pm",
       "title": "Concerto de Natal 2026",
       "titleEmphasis": "Concerto de Natal",
+      "image": "pictures/concerto-de-natal-2026-official.jpg",
+      "imageAlt": "Official Concerto de Natal poster with Oscar Castellino and The Timemakers",
       "detail": "Oscar Castellino and The Timemakers.",
       "venue": "Museum of Goa, Pilerne, North Goa",
       "tickets": "Tickets ₹1,299 early bird / ₹1,599",
@@ -265,6 +267,8 @@
       "when": "Saturday 26 December 2026",
       "title": "South Goa Surprise",
       "detail": "A very special surprise, yet to be announced.",
+      "image": "pictures/south-goa-surprise-save-the-date-2026.jpg",
+      "imageAlt": "Save the date poster for Oscar Castellino in South Goa on 26 December",
       "buttonLabel": "Register interest",
       "buttonUrlField": "registerInterestUrl"
     },

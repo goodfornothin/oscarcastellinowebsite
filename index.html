@@ -572,22 +572,29 @@
       article.className = 'concert-card' + (concert.titleEmphasis ? ' concert-card-feature' : '');
       const whenHtml = formatConcertWhen(concert.when);
 
+      const media = concert.image
+        ? `<figure class="concert-media"><img src="${escapeHtml(concert.image)}" alt="${escapeHtml(concert.imageAlt || concert.title || '')}"></figure>`
+        : '';
+
       article.innerHTML = `
-        <div class="event-date concert-date">
-          <div class="event-date-month">${escapeHtml(concert.month)}</div>
-          <div class="event-date-day">${escapeHtml(concert.day)}</div>
-          <div class="event-date-year">${escapeHtml(concert.year)}</div>
+        ${media}
+        <div class="concert-card-main">
+          <div class="event-date concert-date">
+            <div class="event-date-month">${escapeHtml(concert.month)}</div>
+            <div class="event-date-day">${escapeHtml(concert.day)}</div>
+            <div class="event-date-year">${escapeHtml(concert.year)}</div>
+          </div>
+          <div class="concert-copy">
+            ${whenHtml ? `<p class="concert-when">${whenHtml}</p>` : ''}
+            <h3>${renderConcertTitle(concert)}</h3>
+            ${concert.subtitle ? `<p class="concert-subtitle">${escapeHtml(concert.subtitle)}</p>` : ''}
+            ${concert.detail ? `<p class="concert-detail">${escapeHtml(concert.detail)}</p>` : ''}
+            ${concert.venue ? `<p class="concert-venue">${escapeHtml(concert.venue)}</p>` : ''}
+            ${concert.tickets ? `<p class="concert-tickets">${escapeHtml(concert.tickets)}</p>` : ''}
+            ${concert.note ? `<p class="concert-note">${escapeHtml(concert.note)}</p>` : ''}
+          </div>
+          <div class="concert-action">${renderConcertActions(concert)}</div>
         </div>
-        <div class="concert-copy">
-          ${whenHtml ? `<p class="concert-when">${whenHtml}</p>` : ''}
-          <h3>${renderConcertTitle(concert)}</h3>
-          ${concert.subtitle ? `<p class="concert-subtitle">${escapeHtml(concert.subtitle)}</p>` : ''}
-          ${concert.detail ? `<p class="concert-detail">${escapeHtml(concert.detail)}</p>` : ''}
-          ${concert.venue ? `<p class="concert-venue">${escapeHtml(concert.venue)}</p>` : ''}
-          ${concert.tickets ? `<p class="concert-tickets">${escapeHtml(concert.tickets)}</p>` : ''}
-          ${concert.note ? `<p class="concert-note">${escapeHtml(concert.note)}</p>` : ''}
-        </div>
-        <div class="concert-action">${renderConcertActions(concert)}</div>
       `;
 
       return article;
