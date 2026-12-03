@@ -79,6 +79,16 @@
     </div>
   </nav>
 
+  <!-- Upcoming concerts — first thing on the page; everything below is unchanged -->
+  <section class="upcoming-concerts" id="upcoming-concerts" aria-labelledby="upcoming-concerts-title" hidden>
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title" id="upcoming-concerts-title">Upcoming concerts</h2>
+      </div>
+      <div class="concert-list" id="upcomingConcertsList"></div>
+    </div>
+  </section>
+
   <!-- Featured Event Showcase (full-bleed banners, no section title) -->
   <section class="featured-events" id="featured-events" aria-label="Featured events">
     <div class="showcase-stack" id="featuredShowcase">
@@ -504,6 +514,68 @@
         .replace(/'/g, '&#39;');
     }
 
+    function applyRegisterInterestUrl(data) {
+      const url = data.registerInterestUrl || '';
+      (data.upcomingConcerts || []).forEach((concert) => {
+        if (concert.buttonUrlField === 'registerInterestUrl') concert.buttonUrl = url;
+      });
+      (data.upcomingEvents || []).forEach((event) => {
+        if (event.bookingLinkField === 'registerInterestUrl') event.bookingLink = url;
+      });
+    }
+
+    function formatConcertWhen(when) {
+      const text = String(when || '');
+      if (!text) return '';
+      const splitAt = text.indexOf(', ');
+      if (splitAt === -1) return escapeHtml(text);
+      const date = text.slice(0, splitAt + 1);
+      const time = text.slice(splitAt + 1).trim();
+      return `${escapeHtml(date)} <span class="concert-time">${escapeHtml(time)}</span>`;
+    }
+
+    function renderUpcomingConcert(concert) {
+      const article = document.createElement('article');
+      article.className = 'concert-card';
+
+      const url = concert.buttonUrl || '';
+      const external = /^https?:/i.test(url);
+      const button = url
+        ? `<a class="btn btn-primary" href="${escapeHtml(url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(concert.buttonLabel || 'Book tickets')}</a>`
+        : '';
+
+      const whenHtml = formatConcertWhen(concert.when);
+
+      article.innerHTML = `
+        <div class="event-date concert-date">
+          <div class="event-date-month">${escapeHtml(concert.month)}</div>
+          <div class="event-date-day">${escapeHtml(concert.day)}</div>
+          <div class="event-date-year">${escapeHtml(concert.year)}</div>
+        </div>
+        <div class="concert-copy">
+          ${whenHtml ? `<p class="concert-when">${whenHtml}</p>` : ''}
+          <h3>${escapeHtml(concert.title || '')}</h3>
+          ${concert.detail ? `<p class="concert-detail">${escapeHtml(concert.detail)}</p>` : ''}
+          ${concert.venue ? `<p class="concert-venue">${escapeHtml(concert.venue)}</p>` : ''}
+          ${concert.tickets ? `<p class="concert-tickets">${escapeHtml(concert.tickets)}</p>` : ''}
+        </div>
+        <div class="concert-action">${button}</div>
+      `;
+
+      return article;
+    }
+
+    function renderUpcomingConcerts(concerts) {
+      const list = document.getElementById('upcomingConcertsList');
+      const section = document.getElementById('upcoming-concerts');
+      if (!list || !section) return;
+      list.innerHTML = '';
+      (concerts || []).forEach((concert) => {
+        list.appendChild(renderUpcomingConcert(concert));
+      });
+      section.hidden = !concerts || concerts.length === 0;
+    }
+
     function renderShowcasePanel(item, index) {
       const panel = document.createElement('article');
       panel.className = 'showcase-panel';
@@ -579,7 +651,7 @@
           ${event.information ? `<p class="event-description">${event.information.split('\n')[0].substring(0, 150)}${event.information.length > 150 ? '...' : ''}</p>` : ''}
         </div>
         <div class="event-cta">
-          ${eventLink ? `<a href="${eventLink}" class="btn btn-${isPast ? 'outline' : 'primary'}"${event.bookingLink && !event.eventPage && !event.eventId ? ' target="_blank"' : ''}>${isPast ? 'View' : (event.tickets && event.tickets.link ? 'Get Tickets' : 'Learn More')}</a>` : ''}
+          ${eventLink ? `<a href="${eventLink}" class="btn btn-${isPast ? 'outline' : 'primary'}"${event.bookingLink && !event.eventPage && !event.eventId ? ' target="_blank"' : ''}>${escapeHtml(isPast ? 'View' : (event.ctaLabel || ((event.tickets && event.tickets.link) ? 'Get Tickets' : 'Learn More')))}</a>` : ''}
         </div>
       `;
       
@@ -592,6 +664,10 @@
     fetch('data.json')
       .then(response => response.json())
       .then(data => {
+        applyRegisterInterestUrl(data);
+
+        renderUpcomingConcerts(data.upcomingConcerts);
+
         // Update page title and bio if available
         if (data.shortBiography) {
           document.getElementById('shortBiography').textContent = data.shortBiography;

@@ -243,7 +243,77 @@
       "lead": "Outdoor Mozart at Crowhurst Place — Oscar Castellino as Guglielmo."
     }
   ],
+  "registerInterestUrl": "https://aalaap.app/e/goa-portuguesa-christmas-extravaganza-mlui",
+  "upcomingConcerts": [
+    {
+      "month": "DEC",
+      "day": "6",
+      "year": "2026",
+      "when": "Sunday 6 December 2026, 7.30pm (doors 7.00pm)",
+      "title": "Yoruba, Konkani, and Columbian Christmas",
+      "detail": "by The Inner Vision Trio, a tribute to Baluji Shrivastav OBE, with soprano Victoria Oruwari singing in Konkani.",
+      "venue": "Lauderdale House, Highgate, London",
+      "tickets": "Tickets £15 / £5 concession",
+      "buttonLabel": "Book tickets",
+      "buttonUrl": "https://lauderdalehouse.ticketsolve.com/shows/873691271/events/129713514"
+    },
+    {
+      "month": "DEC",
+      "day": "18",
+      "year": "2026",
+      "when": "Friday 18 December 2026, 7.00pm",
+      "title": "Concerto de Natal Vol. 02",
+      "detail": "Oscar Castellino and The Timemakers.",
+      "venue": "Museum of Goa, Pilerne, North Goa",
+      "tickets": "Tickets ₹1,299 early bird / ₹1,599",
+      "buttonLabel": "Book tickets",
+      "buttonUrl": "https://www.district.in/events/concerto-de-natal-vol02-dec18-2026-buy-tickets"
+    },
+    {
+      "month": "DEC",
+      "day": "26",
+      "year": "2026",
+      "when": "Saturday 26 December 2026",
+      "title": "South Goa, a very special surprise, yet to be announced",
+      "buttonLabel": "Register interest",
+      "buttonUrlField": "registerInterestUrl"
+    }
+  ],
   "upcomingEvents": [
+    {
+      "event": "Yoruba, Konkani, and Columbian Christmas by The Inner Vision Trio",
+      "date": "Sunday, 6 December 2026",
+      "time": "7.30pm (doors 7.00pm)",
+      "venue": "Lauderdale House, Highgate, London",
+      "information": "A tribute to Baluji Shrivastav OBE, with soprano Victoria Oruwari singing in Konkani. Tickets £15 / £5 concession.",
+      "tickets": {
+        "price": "£15 / £5 concession",
+        "link": "https://lauderdalehouse.ticketsolve.com/shows/873691271/events/129713514"
+      },
+      "bookingLink": "https://lauderdalehouse.ticketsolve.com/shows/873691271/events/129713514",
+      "ctaLabel": "Book tickets"
+    },
+    {
+      "event": "Concerto de Natal Vol. 02, Oscar Castellino and The Timemakers",
+      "date": "Friday, 18 December 2026",
+      "time": "7.00pm",
+      "venue": "Museum of Goa, Pilerne, North Goa",
+      "information": "Oscar Castellino and The Timemakers. Tickets ₹1,299 early bird / ₹1,599.",
+      "tickets": {
+        "price": "₹1,299 early bird / ₹1,599",
+        "link": "https://www.district.in/events/concerto-de-natal-vol02-dec18-2026-buy-tickets"
+      },
+      "bookingLink": "https://www.district.in/events/concerto-de-natal-vol02-dec18-2026-buy-tickets",
+      "ctaLabel": "Book tickets"
+    },
+    {
+      "event": "South Goa, a very special surprise, yet to be announced",
+      "date": "Saturday, 26 December 2026",
+      "venue": "South Goa",
+      "information": "A very special surprise, yet to be announced.",
+      "bookingLinkField": "registerInterestUrl",
+      "ctaLabel": "Register interest"
+    },
     {
       "event": "Lowest of the Low — Oscar Castellino as Ali | Arcola Theatre UK Premiere",
       "eventId": "lowest-of-the-low-arcola-12-aug-2026",
