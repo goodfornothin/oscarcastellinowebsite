@@ -602,7 +602,47 @@
         list.appendChild(renderUpcomingConcert(concert));
       });
       section.hidden = !concerts || concerts.length === 0;
+      requestAnimationFrame(fitConcertDates);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitConcertDates);
+      }
     }
+
+    function fitConcertDateLine(el, targetWidth) {
+      let lo = 8;
+      let hi = 160;
+      for (let i = 0; i < 18; i++) {
+        const mid = (lo + hi) / 2;
+        el.style.fontSize = mid + 'px';
+        if (el.getBoundingClientRect().width > targetWidth) hi = mid;
+        else lo = mid;
+      }
+      el.style.fontSize = lo + 'px';
+    }
+
+    function fitConcertDates() {
+      const blocks = [...document.querySelectorAll('.concert-date')];
+      const days = blocks.map((block) => block.querySelector('.event-date-day')).filter(Boolean);
+      days.forEach((day) => { day.style.width = ''; });
+      const target = Math.max(0, ...days.map((day) => day.getBoundingClientRect().width));
+      if (target < 1) return;
+      blocks.forEach((block) => {
+        const day = block.querySelector('.event-date-day');
+        const month = block.querySelector('.event-date-month');
+        const year = block.querySelector('.event-date-year');
+        if (!day || !month || !year) return;
+        day.style.width = target + 'px';
+        month.style.fontSize = '';
+        year.style.fontSize = '';
+        fitConcertDateLine(month, target);
+        fitConcertDateLine(year, target);
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      clearTimeout(window.__concertDateFit);
+      window.__concertDateFit = setTimeout(fitConcertDates, 60);
+    });
 
     function renderShowcasePanel(item, index) {
       const panel = document.createElement('article');
