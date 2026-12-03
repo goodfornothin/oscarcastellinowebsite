@@ -2187,8 +2187,45 @@ section {
    UPCOMING CONCERTS — top of the homepage
    ============================================================ */
 .upcoming-concerts {
-  background: var(--color-bg-primary);
+  background:
+    radial-gradient(ellipse 80% 42% at 50% 0%, rgba(201, 146, 42, 0.2), transparent 58%),
+    linear-gradient(180deg, #F7EDE2 0%, #EBD6C4 100%);
+  color: #2A1218;
   padding: 8rem var(--spacing-md) 5.5rem;
+}
+
+.upcoming-concerts .section-title,
+.upcoming-concerts h3,
+.upcoming-concerts .event-date-day {
+  color: #2A1218;
+}
+
+.upcoming-concerts .concert-when,
+.upcoming-concerts .concert-subtitle,
+.upcoming-concerts .concert-tickets,
+.upcoming-concerts .event-date-month {
+  color: #6E4A10;
+}
+
+.upcoming-concerts .concert-detail,
+.upcoming-concerts .concert-venue {
+  color: #3A2418;
+}
+
+.upcoming-concerts .concert-note,
+.upcoming-concerts .event-date-year {
+  color: #5C4030;
+}
+
+.upcoming-concerts .btn-outline {
+  color: #2A1218;
+  border-color: #6E4A10;
+  background: transparent;
+}
+
+.upcoming-concerts .btn-outline:hover {
+  background: #C9922A;
+  color: #1A0F08;
 }
 
 .upcoming-concerts .section-header {
@@ -2206,14 +2243,36 @@ section {
 }
 
 .concert-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: #FFF9F3;
+  border: 1px solid rgba(123, 27, 46, 0.16);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.concert-media {
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  background: #3A2418;
+  overflow: hidden;
+}
+
+.concert-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.concert-card-main {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 17rem;
-  gap: 1.5rem 2rem;
+  gap: 1.25rem 2rem;
   align-items: start;
-  padding: 2rem 2.15rem;
-  background: var(--color-bg-card);
-  border: 1px solid rgba(255, 248, 238, 0.1);
-  border-radius: 12px;
+  padding: 1.15rem 2rem 1.6rem;
 }
 
 .concert-date {
@@ -2227,7 +2286,7 @@ section {
   border: 0;
   border-radius: 0;
   text-align: center;
-  gap: 0.2rem;
+  gap: 0;
 }
 
 .concert-date .event-date-month,
@@ -2237,16 +2296,23 @@ section {
   width: auto;
   margin: 0;
   text-align: center;
-  line-height: 1;
   white-space: nowrap;
 }
 
 .concert-date .event-date-month {
   letter-spacing: 0;
+  line-height: 0.72;
 }
 
 .concert-date .event-date-day {
   font-size: 3.25rem;
+  line-height: 0.82;
+  margin-top: 0.06rem;
+}
+
+.concert-date .event-date-year {
+  line-height: 0.78;
+  margin-top: 0.12rem;
 }
 
 .concert-copy {
@@ -2349,7 +2415,7 @@ section {
 }
 
 @media (max-width: 980px) {
-  .concert-card {
+  .concert-card-main {
     grid-template-columns: auto minmax(0, 1fr);
   }
 
@@ -2383,10 +2449,10 @@ section {
     gap: 1.25rem;
   }
 
-  .concert-card {
+  .concert-card-main {
     grid-template-columns: 1fr;
-    gap: 1.15rem;
-    padding: 1.5rem 1.2rem 1.4rem;
+    gap: 1rem;
+    padding: 1.15rem 1.15rem 1.35rem;
     align-items: stretch;
   }
 
