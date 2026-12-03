@@ -247,22 +247,10 @@
   "upcomingConcerts": [
     {
       "month": "DEC",
-      "day": "6",
-      "year": "2026",
-      "when": "Sunday 6 December 2026, 7.30pm (doors 7.00pm)",
-      "title": "Yoruba, Konkani, and Columbian Christmas",
-      "detail": "by The Inner Vision Trio, a tribute to Baluji Shrivastav OBE, with soprano Victoria Oruwari singing in Konkani.",
-      "venue": "Lauderdale House, Highgate, London",
-      "tickets": "Tickets £15 / £5 concession",
-      "buttonLabel": "Book tickets",
-      "buttonUrl": "https://lauderdalehouse.ticketsolve.com/shows/873691271/events/129713514"
-    },
-    {
-      "month": "DEC",
       "day": "18",
       "year": "2026",
       "when": "Friday 18 December 2026, 7.00pm",
-      "title": "Concerto de Natal Vol. 02",
+      "title": "Concerto de Natal 2026",
       "detail": "Oscar Castellino and The Timemakers.",
       "venue": "Museum of Goa, Pilerne, North Goa",
       "tickets": "Tickets ₹1,299 early bird / ₹1,599",
@@ -277,11 +265,23 @@
       "title": "South Goa, a very special surprise, yet to be announced",
       "buttonLabel": "Register interest",
       "buttonUrlField": "registerInterestUrl"
+    },
+    {
+      "month": "DEC",
+      "day": "6",
+      "year": "2026",
+      "when": "Sunday 6 December 2026, 7.30pm (doors 7.00pm)",
+      "title": "Watch Nigerian sopranos sing in Konkani",
+      "detail": "by The Inner Vision Trio, a tribute to Baluji Shrivastav OBE, with soprano Victoria Oruwari singing in Konkani.",
+      "venue": "Lauderdale House, Highgate, London",
+      "tickets": "Tickets £15 / £5 concession",
+      "buttonLabel": "Book tickets",
+      "buttonUrl": "https://lauderdalehouse.ticketsolve.com/shows/873691271/events/129713514"
     }
   ],
   "upcomingEvents": [
     {
-      "event": "Yoruba, Konkani, and Columbian Christmas by The Inner Vision Trio",
+      "event": "Watch Nigerian sopranos sing in Konkani",
       "date": "Sunday, 6 December 2026",
       "time": "7.30pm (doors 7.00pm)",
       "venue": "Lauderdale House, Highgate, London",
@@ -294,7 +294,7 @@
       "ctaLabel": "Book tickets"
     },
     {
-      "event": "Concerto de Natal Vol. 02, Oscar Castellino and The Timemakers",
+      "event": "Concerto de Natal 2026, Oscar Castellino and The Timemakers",
       "date": "Friday, 18 December 2026",
       "time": "7.00pm",
       "venue": "Museum of Goa, Pilerne, North Goa",
