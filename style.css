@@ -2248,6 +2248,14 @@ section {
   margin: 0.4rem 0 0.45rem;
 }
 
+.concert-subtitle {
+  margin: -0.2rem 0 0.4rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
 .concert-detail {
   color: var(--color-text-secondary);
   font-size: 1.05rem;

@@ -555,6 +555,7 @@
         <div class="concert-copy">
           ${whenHtml ? `<p class="concert-when">${whenHtml}</p>` : ''}
           <h3>${escapeHtml(concert.title || '')}</h3>
+          ${concert.subtitle ? `<p class="concert-subtitle">${escapeHtml(concert.subtitle)}</p>` : ''}
           ${concert.detail ? `<p class="concert-detail">${escapeHtml(concert.detail)}</p>` : ''}
           ${concert.venue ? `<p class="concert-venue">${escapeHtml(concert.venue)}</p>` : ''}
           ${concert.tickets ? `<p class="concert-tickets">${escapeHtml(concert.tickets)}</p>` : ''}
