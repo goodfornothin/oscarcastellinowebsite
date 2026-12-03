@@ -273,22 +273,30 @@
       "day": "6",
       "year": "2026",
       "when": "Sunday 6 December 2026, 7.30pm (doors 7.00pm)",
-      "title": "Nigerian soprano sings in Konkani",
+      "title": "Nigerian opera singer sings in Konkani",
       "subtitle": "Baluji Shrivastav OBE tribute",
-      "detail": "by The Inner Vision Trio, with soprano Victoria Oruwari singing in Konkani.",
+      "detail": "by The Inner Vision Trio, with Victoria Oruwari singing in Konkani.",
+      "note": "Oscar is not performing at this concert; he warmly recommends it in Baluji's memory.",
       "venue": "Lauderdale House, Highgate, London",
       "tickets": "Tickets £15 / £5 concession",
+      "actions": [
+        {
+          "label": "Book tickets at Lauderdale House",
+          "url": "https://www.lauderdalehouse.org.uk/whats-on/the-inner-vision-trio",
+          "newTab": true
+        }
+      ],
       "buttonLabel": "Book tickets",
       "buttonUrl": "https://lauderdalehouse.ticketsolve.com/shows/873691271/events/129713514"
     }
   ],
   "upcomingEvents": [
     {
-      "event": "Nigerian soprano sings in Konkani",
+      "event": "Nigerian opera singer sings in Konkani",
       "date": "Sunday, 6 December 2026",
       "time": "7.30pm (doors 7.00pm)",
       "venue": "Lauderdale House, Highgate, London",
-      "information": "A tribute to Baluji Shrivastav OBE, with soprano Victoria Oruwari singing in Konkani. Tickets £15 / £5 concession.",
+      "information": "Baluji Shrivastav OBE tribute, with Victoria Oruwari singing in Konkani. Oscar is not performing at this concert; he warmly recommends it in Baluji's memory. Tickets £15 / £5 concession.",
       "tickets": {
         "price": "£15 / £5 concession",
         "link": "https://lauderdalehouse.ticketsolve.com/shows/873691271/events/129713514"

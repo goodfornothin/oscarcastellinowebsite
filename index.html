@@ -544,16 +544,32 @@
       return escapeHtml(title);
     }
 
+    function concertActionList(concert) {
+      const actions = [];
+      (concert.actions || []).forEach((action) => {
+        if (action && action.url) actions.push(action);
+      });
+      if (concert.buttonUrl) {
+        actions.push({
+          label: concert.buttonLabel || 'Book tickets',
+          url: concert.buttonUrl,
+          newTab: /^https?:/i.test(concert.buttonUrl)
+        });
+      }
+      return actions;
+    }
+
+    function renderConcertActions(concert) {
+      return concertActionList(concert).map((action, index) => {
+        const openInNewTab = action.newTab !== false && /^https?:/i.test(action.url);
+        const style = index === 0 ? 'btn-primary' : 'btn-outline';
+        return `<a class="btn ${style}" href="${escapeHtml(action.url)}"${openInNewTab ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(action.label)}</a>`;
+      }).join('');
+    }
+
     function renderUpcomingConcert(concert) {
       const article = document.createElement('article');
       article.className = 'concert-card' + (concert.titleEmphasis ? ' concert-card-feature' : '');
-
-      const url = concert.buttonUrl || '';
-      const external = /^https?:/i.test(url);
-      const button = url
-        ? `<a class="btn btn-primary" href="${escapeHtml(url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(concert.buttonLabel || 'Book tickets')}</a>`
-        : '';
-
       const whenHtml = formatConcertWhen(concert.when);
 
       article.innerHTML = `
@@ -569,8 +585,9 @@
           ${concert.detail ? `<p class="concert-detail">${escapeHtml(concert.detail)}</p>` : ''}
           ${concert.venue ? `<p class="concert-venue">${escapeHtml(concert.venue)}</p>` : ''}
           ${concert.tickets ? `<p class="concert-tickets">${escapeHtml(concert.tickets)}</p>` : ''}
+          ${concert.note ? `<p class="concert-note">${escapeHtml(concert.note)}</p>` : ''}
         </div>
-        <div class="concert-action">${button}</div>
+        <div class="concert-action">${renderConcertActions(concert)}</div>
       `;
 
       return article;
