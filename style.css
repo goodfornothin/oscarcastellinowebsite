@@ -2505,6 +2505,183 @@ section {
   }
 }
 
+/* 26 December feature — red and green posters, above the concert cards */
+.upcoming-concerts .concert-feature {
+  display: block;
+  margin: 0 0 1.75rem;
+  text-decoration: none;
+  color: #FBF6EE;
+  background: #5C0807;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(80, 10, 8, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.upcoming-concerts .concert-feature:hover {
+  color: #FBF6EE;
+  transform: translateY(-3px);
+  box-shadow: 0 22px 48px rgba(80, 10, 8, 0.24);
+}
+
+.upcoming-concerts .concert-feature:focus-visible {
+  outline: 3px solid #E7D3A4;
+  outline-offset: 3px;
+}
+
+.upcoming-concerts .concert-feature-posters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+  padding: 0.45rem;
+  background: #5C0807;
+  justify-items: center;
+}
+
+.upcoming-concerts .concert-feature-posters img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.upcoming-concerts .concert-feature-bar {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1.05rem 1.15rem 1.2rem;
+  background: #7A0C0A;
+}
+
+.upcoming-concerts .concert-feature-bar p {
+  margin: 0;
+  color: #F3E6D4;
+}
+
+.upcoming-concerts .concert-feature-date {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #E7D3A4;
+}
+
+.upcoming-concerts .concert-feature h3 {
+  margin: 0.1rem 0 0.15rem;
+  color: #FBF6EE;
+  font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 6.4vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+
+.upcoming-concerts .concert-feature-meta {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  max-width: 40rem;
+}
+
+.upcoming-concerts .concert-feature-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  margin-top: 0.75rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.3rem;
+  background: #C6A36A;
+  color: #1C120E;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 760px) {
+  .upcoming-concerts .concert-feature-posters:has(img + img) {
+    grid-template-columns: 1fr 1fr;
+    justify-items: stretch;
+  }
+
+  .upcoming-concerts .concert-feature-posters:has(img + img) img {
+    width: 100%;
+    max-width: none;
+  }
+
+  .upcoming-concerts .concert-feature-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+    align-items: center;
+    padding: 1.25rem 1.5rem 1.35rem;
+  }
+
+  .upcoming-concerts .concert-feature-date,
+  .upcoming-concerts .concert-feature h3,
+  .upcoming-concerts .concert-feature-meta {
+    grid-column: 1;
+  }
+
+  .upcoming-concerts .concert-feature-cta {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin-top: 0;
+    align-self: center;
+  }
+}
+
+@media (min-width: 980px) {
+  .upcoming-concerts .concert-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(250px, 340px);
+    align-items: stretch;
+  }
+
+  .upcoming-concerts .concert-feature-posters {
+    padding: 0.55rem 0 0.55rem 0.55rem;
+    align-content: center;
+  }
+
+  .upcoming-concerts .concert-feature-posters img {
+    width: 100%;
+    max-width: none;
+    max-height: 500px;
+    object-fit: contain;
+    object-position: center top;
+  }
+
+  .upcoming-concerts .concert-feature-bar {
+    grid-template-columns: 1fr;
+    align-content: center;
+    padding: 1.3rem 1.35rem;
+  }
+
+  .upcoming-concerts .concert-feature-date,
+  .upcoming-concerts .concert-feature h3,
+  .upcoming-concerts .concert-feature-meta,
+  .upcoming-concerts .concert-feature-cta {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .upcoming-concerts .concert-feature-cta {
+    margin-top: 0.9rem;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upcoming-concerts .concert-feature {
+    transition: none;
+  }
+
+  .upcoming-concerts .concert-feature:hover {
+    transform: none;
+  }
+}
+
 @media print {
   .nav, .lightbox, .btn, .social-links {
     display: none;
