@@ -322,6 +322,29 @@ h1 {
   border-bottom: 1px solid rgba(122, 12, 10, 0.16);
 }
 
+.lineup-layout {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.lineup-poster {
+  margin: 0;
+  justify-self: center;
+}
+
+.lineup-poster a {
+  display: block;
+  line-height: 0;
+}
+
+.lineup-poster img {
+  display: block;
+  width: min(100%, 440px);
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 14px 36px rgba(60, 20, 12, 0.16);
+}
+
 .who {
   font-family: var(--serif-display);
   font-size: 1.55rem;
@@ -621,6 +644,22 @@ body:has(.bookbar.is-hidden) {
 
   .lineup li:nth-child(odd) {
     padding-right: 0.5rem;
+  }
+
+  .lineup-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 380px);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .lineup-poster {
+    position: sticky;
+    top: 5.2rem;
+    justify-self: end;
+  }
+
+  .lineup-poster img {
+    width: 100%;
   }
 }
 

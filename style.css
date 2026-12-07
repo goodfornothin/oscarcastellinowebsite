@@ -2540,17 +2540,9 @@ section {
 
 .upcoming-concerts .concert-feature-posters img {
   display: block;
-  width: min(100%, 520px);
+  width: 100%;
   height: auto;
   border-radius: 8px;
-}
-
-@media (max-width: 759px) {
-  .upcoming-concerts .concert-feature-posters img {
-    max-height: 42vh;
-    object-fit: contain;
-    object-position: center top;
-  }
 }
 
 .upcoming-concerts .concert-feature-bar {
