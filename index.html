@@ -91,17 +91,21 @@
         <h2 class="section-title" id="upcoming-concerts-title">Upcoming concerts</h2>
       </div>
       <a class="concert-feature" href="goa-christmas-2026/">
-        <div class="concert-feature-posters">
-          <img src="pictures/goa-portuguesa-christmas-2026-poster-red.jpg" width="1280" height="1600" alt="Red poster for the Goa Portuguesa Christmas Extravaganza on 26 December 2026">
-          <img src="pictures/goa-portuguesa-christmas-2026-poster-green.png" width="1280" height="1600" alt="Green save the date poster for the Goa Portuguesa Christmas Extravaganza on 26 December 2026">
-        </div>
         <div class="concert-feature-bar">
-          <p class="concert-feature-date">Saturday 26 December 2026</p>
-          <h3>Goa Portuguesa Christmas Extravaganza</h3>
-          <p class="concert-feature-meta">Oscar Castellino &amp; The Timemakers · Silva Heritage, Benaulim, South Goa</p>
-          <span class="concert-feature-cta">Book now</span>
+          <h3 class="concert-feature-date">Saturday 26 December 2026</h3>
+          <p class="concert-feature-meta">Goa Portuguesa Christmas Extravaganza · Silva Heritage, Benaulim</p>
+          <span class="concert-feature-cta">Book for 26 December</span>
+        </div>
+        <div class="concert-feature-posters">
+          <img src="pictures/goa-portuguesa-christmas-2026-poster-red.jpg" width="1280" height="1600" alt="">
+          <img src="pictures/goa-portuguesa-christmas-2026-poster-green.png" width="1280" height="1600" alt="">
         </div>
       </a>
+      <div class="concert-break" role="separator">
+        <span class="concert-break-line"></span>
+        <span class="concert-break-mark" aria-hidden="true">✦</span>
+        <span class="concert-break-line"></span>
+      </div>
       <div class="concert-list" id="upcomingConcertsList"></div>
     </div>
   </section>
@@ -614,7 +618,16 @@
         </div>
       `;
 
-      return article;
+      if (!concert.asideHeading) return article;
+
+      const group = document.createElement('div');
+      group.className = 'concert-also';
+      const heading = document.createElement('h3');
+      heading.className = 'concert-also-heading';
+      heading.textContent = concert.asideHeading;
+      group.appendChild(heading);
+      group.appendChild(article);
+      return group;
     }
 
     function renderUpcomingConcerts(concerts) {
